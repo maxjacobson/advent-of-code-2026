@@ -3,6 +3,6 @@
 ## Development
 
 ```sh
-gleam run   # Run the project
+gleam run 1 # Run day 1
 gleam test  # Run the tests
 ```

@@ -1,5 +1,13 @@
+import argv
 import gleam/io
 
 pub fn main() -> Nil {
-  io.println("Hello from advent_of_code_2026!")
+  case argv.load().arguments {
+    ["1"] -> io.println("Day one")
+    [day] -> io.println_error("Unknown day: " <> day)
+    _ ->
+      io.println_error(
+        "Must provide exactly one argument (the day number to run)",
+      )
+  }
 }
