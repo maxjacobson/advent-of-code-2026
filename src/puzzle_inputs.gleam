@@ -1,6 +1,6 @@
 import gleam/int
-import gleam/io
-import gleam/option.{type Option, None, Some}
+import gleam/list
+import gleam/string
 import simplifile
 
 pub type PuzzleMode {
@@ -8,13 +8,26 @@ pub type PuzzleMode {
   ExampleInput
 }
 
-pub fn read(day day: Int, mode mode: PuzzleMode) -> Option(String) {
+pub fn read(day day: Int, mode mode: PuzzleMode) -> String {
   let path = path_for(day, mode)
   case simplifile.read(path) {
-    Ok(contents) -> Some(contents)
+    Ok(contents) -> contents
     _ -> {
-      io.println_error("Could not read file: " <> path)
-      None
+      panic as { "Could not read file: " <> path }
+    }
+  }
+}
+
+pub fn to_ints(contents: String) -> List(Int) {
+  case
+    contents
+    |> string.trim
+    |> string.split("\n")
+    |> list.try_map(fn(line) { int.parse(line) })
+  {
+    Ok(ints) -> ints
+    _ -> {
+      panic as "could not parse each line as an Int"
     }
   }
 }
