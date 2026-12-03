@@ -3,7 +3,6 @@ import gleam/int
 import gleam/io
 import gleam/list
 import gleam/option.{None, Some}
-import gleam/string
 import puzzle_inputs.{type PuzzleMode}
 
 pub fn run() {
@@ -12,9 +11,7 @@ pub fn run() {
     "Part 1 result: " <> part_1(mode: puzzle_inputs.FullInput) |> int.to_string,
   )
 
-  let input =
-    puzzle_inputs.read(day: 2, mode: puzzle_inputs.FullInput)
-    |> string.trim_end
+  let input = puzzle_inputs.read(day: 2, mode: puzzle_inputs.FullInput)
 
   io.println("Part 2 result: " <> part_2(input) |> int.to_string)
 }
@@ -42,8 +39,7 @@ fn parse_instruction(instruction: String) -> Color {
 
 pub fn part_1(mode mode: PuzzleMode) -> Int {
   puzzle_inputs.read(day: 2, mode: mode)
-  |> string.trim_end
-  |> string.split("")
+  |> puzzle_inputs.to_chars
   |> list.map(parse_instruction)
   |> list.fold(#(0, Red), fn(acc, instruction) {
     let last_position = acc.1
@@ -79,15 +75,16 @@ fn next_color(color: Color) -> Color {
 }
 
 pub fn part_2(input: String) -> Int {
-  let inventory =
-    input
-    |> string.split("")
-    |> list.map(parse_instruction)
-    |> list.fold(dict.new(), fn(inventory, color) {
-      inventory |> dict.upsert(color, increment)
-    })
+  input |> parse_inventory |> maximum_distance(0, Red)
+}
 
-  maximum_distance(inventory, 0, Red)
+fn parse_inventory(input: String) -> Inventory {
+  input
+  |> puzzle_inputs.to_chars
+  |> list.map(parse_instruction)
+  |> list.fold(dict.new(), fn(inventory, color) {
+    inventory |> dict.upsert(color, increment)
+  })
 }
 
 type Inventory =

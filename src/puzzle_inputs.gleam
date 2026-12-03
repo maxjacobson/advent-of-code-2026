@@ -32,6 +32,12 @@ pub fn to_ints(contents: String) -> List(Int) {
   }
 }
 
+pub fn to_chars(contents: String) -> List(String) {
+  contents
+  |> string.trim
+  |> string.split("")
+}
+
 fn path_for(day: Int, mode: PuzzleMode) -> String {
   case mode {
     FullInput -> "inputs/full/day_" <> int.to_string(day) <> ".txt"
